@@ -3,9 +3,13 @@ project(state_vector_sim CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON) # used by clang-tidy
 
-add_library(statevector src/lib/statevector.cpp)
-target_include_directories(statevector PUBLIC inc/lib)
+option(QSIM_BUILD_TESTS "Build unit tests" ON)
 
-add_executable(test_circuit src/circuits/test_circuit.cpp)
-target_link_libraries(test_circuit PRIVATE statevector)
+add_subdirectory(src)
+
+if(QSIM_BUILD_TESTS)
+  enable_testing()
+  add_subdirectory(tests)
+endif()

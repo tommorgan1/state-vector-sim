@@ -7,11 +7,10 @@ using namespace qsim;
 
 int main()
 {
-  StateVector sv(2);
+  StateVector sv(3);
 
-  // |00> -> H on qubit 0 -> X on qubit 1
-  sv.apply_gate(gates::hadamard, 0);
-  sv.apply_gate(gates::pauliX, 1);
+  sv.apply_gate_1q(gates::hadamard, 0);
+  sv.apply_gate_1q(gates::pauliX, 1);
 
   for (uint32_t i{}; i < sv.size(); i++)
   {

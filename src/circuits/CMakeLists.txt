@@ -1,0 +1,2 @@
+add_executable(test_circuit test_circuit.cpp)
+target_link_libraries(test_circuit PRIVATE statevector)

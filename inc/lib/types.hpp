@@ -13,13 +13,21 @@ using Complex = std::complex<double>;
 // | U_00 U_01 |
 // | U_01 U_11 |
 // {U_00, U_01, U_10, U_11}
-using qgate = std::array<Complex, 4>;
+using qgate_1q = std::array<Complex, 4>;
 
-inline constexpr Complex imag_unit = Complex(0.0, 1.0);
+using qgate_2q = std::array<Complex, 16>;
 
-inline constexpr double float_tolerance = 1e-12;
+namespace qsim
+{
+  namespace constants
+  {
+    inline constexpr Complex imag_unit = Complex(0.0, 1.0);
 
-static constexpr uint32_t max_qubits = 16; // Subject to change after performance testing
+    inline constexpr double float_tolerance = 1e-12;
+
+    static constexpr uint32_t max_qubits = 16; // Subject to change after performance testing
+  }
+}
 
 template<typename T>
 constexpr int kron_d(T i, T j)
